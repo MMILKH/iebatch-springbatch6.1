@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -19,16 +21,18 @@ public class JobsLauncher implements ApplicationRunner {
     private final Job importJob;
     private final String targetDate;
     private final JobRepository jobRepository;
+    private final ApplicationContext applicationContext;
 
     public JobsLauncher(JobOperator jobLauncher,
                         @Qualifier("exportOrdiniJob") Job exportOrdiniJob,
                         @Qualifier("importJob")Job importJob,
-                        @Value("${targetDate:}")String targetDate, JobRepository jobRepository) {
+                        @Value("${targetDate:}")String targetDate, JobRepository jobRepository, ApplicationContext applicationContext) {
         this.jobLauncher = jobLauncher;
         this.exportOrdiniJob = exportOrdiniJob;
         this.importJob = importJob;
         this.targetDate = targetDate;
         this.jobRepository = jobRepository;
+        this.applicationContext = applicationContext;
     }
 
     @Override
@@ -40,6 +44,7 @@ public class JobsLauncher implements ApplicationRunner {
 
         if (!args.containsOption("jobName")) {
             log.info("Nessun --jobName passato: nessun job avviato.");
+            exitApp();
             return;
         }
 
@@ -65,6 +70,10 @@ public class JobsLauncher implements ApplicationRunner {
         } else {
             throw new IllegalArgumentException("Job non riconosciuto: " + jobName);
         }
+    }
+    private void exitApp() {
+        SpringApplication.exit(applicationContext);
+        System.exit(0);
     }
 
 }
