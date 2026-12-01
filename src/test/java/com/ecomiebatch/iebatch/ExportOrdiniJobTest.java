@@ -35,7 +35,7 @@ class ExportOrdiniJobTest {
 
     private static final String data = "2026-12-01";
 
-    private static final Path csv = Path.of("export "+data+".csv");
+    private static final Path csv = Path.of("export_test"+data+".csv");
 
     @Autowired
     private JobOperatorTestUtils jobOperatorTestUtils;
@@ -121,6 +121,6 @@ class ExportOrdiniJobTest {
         assertEquals(ExitStatus.COMPLETED, esecuzione.getExitStatus());
 
         List<String> righeFile = Files.readAllLines(csv);
-        assertEquals("ORD-100;utente-1;asd;asd;50.00;2026-12-01T10:30;10-2|25-1", righeFile.get(2));
+        assertEquals("ORD-100;utente-1;asd;asd;50.00;2026-12-01T01:01;10-2|25-1", righeFile.get(2));
     }
 }

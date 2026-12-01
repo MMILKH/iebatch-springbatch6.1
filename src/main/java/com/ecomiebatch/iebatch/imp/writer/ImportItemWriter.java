@@ -20,16 +20,11 @@ public class ImportItemWriter implements ItemWriter<RegisterRequest> {
     private final RestClient restClient;
     private final String registerPath;
 
-
-
-    public ImportItemWriter(RestClient.Builder restClientBuilder,
-                            @Value("${core-user.base-url}") String baseUrl, @Value("${core-user.register-path}")String registerPath) {
-        this.restClient = restClientBuilder
-                .baseUrl(baseUrl)
-                .build();
+    public ImportItemWriter(RestClient restClient,
+                            @Value("${core-user.register-path}") String registerPath) {
+        this.restClient = restClient;
         this.registerPath = registerPath;
     }
-
 
     @Override
     public void write(Chunk<? extends RegisterRequest> chunk) {

@@ -7,6 +7,7 @@ import org.springframework.batch.infrastructure.item.file.FlatFileItemReader;
 import org.springframework.batch.infrastructure.item.file.LineMapper;
 import org.springframework.batch.infrastructure.item.file.mapping.DefaultLineMapper;
 import org.springframework.batch.infrastructure.item.file.transform.DelimitedLineTokenizer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.stereotype.Component;
@@ -17,10 +18,12 @@ public class ImportItemReader  {
 
     @Bean
     @StepScope
-    public FlatFileItemReader<RegisterRequest> reader(LineMapper<RegisterRequest> lineMapper) {
-        FlatFileItemReader<RegisterRequest> flatFileItemReader = new FlatFileItemReader<RegisterRequest>(lineMapper);
+    public FlatFileItemReader<RegisterRequest> reader(
+            LineMapper<RegisterRequest> lineMapper,
+            @Value("${import.csv.path}") String csvPath) {
+        FlatFileItemReader<RegisterRequest> flatFileItemReader = new FlatFileItemReader<>(lineMapper);
         flatFileItemReader.setName("import reader");
-        flatFileItemReader.setResource(new FileSystemResource("User_register_request.csv"));
+        flatFileItemReader.setResource(new FileSystemResource(csvPath));
         return flatFileItemReader;
     }
 

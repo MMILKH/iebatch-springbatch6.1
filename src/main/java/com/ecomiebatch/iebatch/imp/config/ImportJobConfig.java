@@ -10,9 +10,11 @@ import org.springframework.batch.core.step.builder.StepBuilder;
 import org.springframework.batch.infrastructure.item.ItemProcessor;
 import org.springframework.batch.infrastructure.item.ItemReader;
 import org.springframework.batch.infrastructure.item.ItemWriter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
 @EnableBatchProcessing
@@ -45,5 +47,15 @@ public class ImportJobConfig {
                     .skip(RestClientResponseException.class)
                     .skipLimit(100)
                     .build();
+   }
+
+
+
+   @Bean
+   public RestClient restClient(RestClient.Builder restClientBuilder,
+                                @Value("${core-user.base-url}") String baseUrl) {
+      return restClientBuilder
+              .baseUrl(baseUrl)
+              .build();
    }
 }
